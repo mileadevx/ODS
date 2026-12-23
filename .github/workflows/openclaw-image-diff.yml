@@ -33,7 +33,7 @@ permissions:
 jobs:
   filesystem-write-gate:
     name: Detect openclaw writes outside known paths
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     env:
       OPENCLAW_IMAGE: ghcr.io/openclaw/openclaw:2026.3.8

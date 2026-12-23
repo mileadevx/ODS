@@ -46,7 +46,7 @@ jobs:
          contains(github.event.comment.body, '@claude-review'))
       )
 
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
 
     steps:
@@ -142,7 +142,7 @@ jobs:
   detect-high-stakes:
     name: Detect High-Stakes Changes
     if: github.event_name == 'pull_request' && github.event.action != 'labeled'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       is_high_stakes: ${{ steps.check.outputs.is_high_stakes }}
       sensitive_files: ${{ steps.check.outputs.sensitive_files }}
@@ -215,7 +215,7 @@ jobs:
       always() &&
       needs.detect-high-stakes.outputs.is_fork != 'true' &&
       needs.detect-high-stakes.outputs.is_high_stakes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Post high-stakes notice
@@ -252,7 +252,7 @@ jobs:
       github.event.action == 'labeled' &&
       contains(github.event.pull_request.labels.*.name, 'ai-fix') &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       safe_to_proceed: ${{ steps.check.outputs.safe }}
       blocked_reason: ${{ steps.check.outputs.reason }}
@@ -313,7 +313,7 @@ jobs:
       github.actor != 'dependabot[bot]' &&
       github.actor != 'github-actions[bot]'
 
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
 
     steps:
@@ -456,7 +456,7 @@ jobs:
     if: |
       needs.security-check.outputs.safe_to_proceed == 'false' &&
       github.event.action == 'labeled'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Post security notice
