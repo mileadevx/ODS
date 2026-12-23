@@ -27,7 +27,7 @@ jobs:
   # Job 1: Pre-Flight Security Check (10 min)
   security-check:
     name: Pre-Flight Security Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       python_files_count: ${{ steps.generate-lists.outputs.python_count }}
@@ -129,7 +129,7 @@ jobs:
   # Job 2: Formatting Scanner (15 min, P0)
   scan-formatting:
     name: Formatting Scanner (P0)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: security-check
     timeout-minutes: 15
     outputs:
@@ -226,7 +226,7 @@ jobs:
   # Job 3: Security Scanner (30 min, P1)
   scan-security:
     name: Security Scanner (P1)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: security-check
     timeout-minutes: 30
     outputs:
@@ -335,7 +335,7 @@ jobs:
   # Job 4: Cost Tracker (5 min)
   cost-tracker:
     name: Cost Tracker & Budget Gates
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [scan-formatting, scan-security]
     timeout-minutes: 5
     outputs:
@@ -403,7 +403,7 @@ jobs:
   # Job 5: Type Hints Scanner (25 min, P2, Conditional)
   scan-type-hints:
     name: Type Hints Scanner (P2)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [security-check, cost-tracker]
     if: needs.cost-tracker.outputs.run_p2 == 'true'
     timeout-minutes: 25
@@ -578,7 +578,7 @@ jobs:
   # Job 6: Documentation Scanner (20 min, P3, Conditional)
   scan-documentation:
     name: Documentation Scanner (P3)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [security-check, cost-tracker]
     if: needs.cost-tracker.outputs.run_p3 == 'true'
     timeout-minutes: 20
@@ -754,7 +754,7 @@ jobs:
   # Job 7: PR Creation (15 min)
   create-prs:
     name: Create Pull Requests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write

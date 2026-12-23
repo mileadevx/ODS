@@ -18,7 +18,7 @@ jobs:
   # ============================================================
   validate:
     name: Validate Issue
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     if: >-
       github.event.label.name == 'ai-implement' &&
@@ -62,7 +62,7 @@ jobs:
     name: Implement Changes
     needs: validate
     if: needs.validate.outputs.should_proceed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -157,7 +157,7 @@ jobs:
     name: Guardrails
     needs: implement
     if: needs.implement.outputs.has_changes == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       passed: ${{ steps.final.outputs.passed }}
@@ -320,7 +320,7 @@ jobs:
     name: Create Pull Request
     needs: [validate, implement, guardrails]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       pr_number: ${{ steps.create.outputs.pull-request-number }}

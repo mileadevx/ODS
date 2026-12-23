@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   linux-smoke:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: ods
@@ -70,7 +70,7 @@ jobs:
           - distro: opensuse-tw
             container: opensuse/tumbleweed:latest
             expected_pkg: zypper
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     container: ${{ matrix.container }}
     defaults:
